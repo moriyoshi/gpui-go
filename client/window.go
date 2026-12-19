@@ -13,6 +13,8 @@ import (
 type WindowOptions struct {
 	Title         string
 	Width, Height float32
+	// AppID is the Wayland app_id / X11 WM_CLASS. Empty leaves it unset.
+	AppID string
 }
 
 // Window owns its root view. Its references become invalid when it closes.
@@ -38,7 +40,7 @@ func (c *Client) OpenWindow(ctx context.Context, options WindowOptions, root *sc
 		return nil, err
 	}
 	response, err := c.call(ctx, OperationRequest, &pb.Request{Body: &pb.Request_OpenWindow{OpenWindow: &pb.OpenWindow{
-		Options:     &pb.WindowOptions{Title: options.Title, Size: &scene.Size{Width: options.Width, Height: options.Height}},
+		Options:     &pb.WindowOptions{Title: options.Title, AppId: options.AppID, Size: &scene.Size{Width: options.Width, Height: options.Height}},
 		InitialView: &pb.ViewSnapshot{Revision: 1, Root: snapshot},
 	}}})
 	if err != nil {

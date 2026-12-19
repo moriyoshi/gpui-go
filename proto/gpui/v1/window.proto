@@ -4,7 +4,7 @@ option go_package = "github.com/moriyoshi/gpui-go/gen/gpui/v1;gpuiv1";
 import "gpui/v1/types.proto";
 import "gpui/v1/entity.proto";
 
-message WindowOptions { string title = 1; Size size = 2; }
+message WindowOptions { string title = 1; Size size = 2; string app_id = 3; }
 message OpenWindow { WindowOptions options = 1; ViewSnapshot initial_view = 2; }
 // A window owns its root view. Closing it releases both references.
 // viewport is the drawable area in logical pixels, set by backends with the

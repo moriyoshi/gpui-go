@@ -745,6 +745,7 @@ impl Backend for NativeBackend<'_> {
             .open_window(
                 WindowOptions {
                     window_bounds: Some(WindowBounds::Windowed(bounds)),
+                    app_id: Some(view.options.app_id.clone()).filter(|id| !id.is_empty()),
                     ..Default::default()
                 },
                 move |window, cx| {
